@@ -1,89 +1,79 @@
+<!DOCTYPE html>
 <html>
-    <head>
-        <link rel="stylesheet" href="css/style.css">
-    </head>
-    <body>
-        <header class="header-wrapper">
-            <img class="logo" src="Logo.png" alt="" height="40px" />
-            <div class="menu">
-                <button> <a href="#">Home</a></button>
-                <button> <a href="profile.html">Our Profile</a></button>
-                <button> <a href="#">Achievement</a></button>
-                <button> <a href="#">Message Us</a></button>
-            </div>
-            <hr>
-        </header>
-        
-        <div class="main-content">
-            <h2>Hi <span id="nama"></span>, welcome to website </h2>
-            <script>
-                var nama = prompt ("Masukan nama kamu, ");
-                document.getElementById("nama").innerText=nama;
-            </script>
-            <p>Ini adalah website latihan pertama</p>
-            <p class="ukuran">1366x578</p>
-            
-        </div>
-        <hr>
-        <div class="dua">
-            <h2>Our Facilitation</h2>
-            <img class="lingkaran" src="img/lingkaran.png" alt="" height="130px">
-            <div class="bulat">
-                <p>Professional Teacher</p>
-                <p class="sp">Sport Field</p>
-                <p class="cs">Classroom</p>
-            </div>
-        </div>
-        <hr>
-        <h2  class="ms">Message Us</h2>
-        <br>
-        <div class="form-selection">
-            <form class="message-form" name="message-form" onsubmit="return validateform()" />
-                Nama: <input placeholder="Masukan Nama" type="text" name="full-name"/>
-                <br>
-                Tanggal Lahir: <input type="date" name="birth-date"/>
-                <br>
-                Jenis Kelamin:
-                <input type="radio" id="male" name="gender" value="Laki-laki" />
-                <label for="male">laki-laki</label>
-                <input type="radio" id="female" name="gender" value="Perempuan" />
-                <label for="female">Perempuan</label>
-                <br>
-                Pesan <textarea placeholder="Pesan" name="message"></textarea>
-                <br>
-                <input type="submit" value="submit" />
-            </form>
-            <script>
-                function validateform (){
-                    var nama = document.forms ["message-form"]["full-name"].value;
-                    var date = document.forms ["message-form"]["birth-date"].value;
-                    var gender = document.forms ["message-form"]["gender"].value; 
-                    var message = document.forms ["message-form"]["message"].value;
-                    console.log ({name});
-                    if(nama=="" || date =="" || gender =="" || message =="") {
-                        alert ("Nama tidak boleh kosong!");
-                        return false;
-                    }
+<head>
+    <title>Home - Project</title>
+    <link rel="stylesheet" href="css/style.css"> </head>
+<body>
+    <header class="header-wrapper">
+        <img class="logo" src="img/Logo.png" alt="Logo" />
+        <nav class="menu">
+            <button><a href="index.html">Home</a></button>
+            <button><a href="profile.html">Our Profile</a></button>
+            <button><a href="#">Achievement</a></button>
+            <button><a href="#">Message Us</a></button>
+        </nav>
+    </header>
+    <hr>
 
-                    document.getElementById("sender-full-name").innerText = nama;
-                    document.getElementById("sender-birth-date"). innerText = date;
-                    document.getElementById("sender-gender").innerText = gender;
-                    document.getElementById("sender-message"). innerText = message;
-                    console.log({nama, date, gender, message});
-                    return false;
-                }
-            </script>
+    <main class="main-content">
+        <h2>Hi <span id="nama-display"></span>, welcome to website</h2>
+        <p>Ini adalah website latihan pertama</p>
+        <p class="ukuran">1366x578</p>
+    </main>
+    <hr>
+
+    <section class="dua">
+        <h2>Our Facilitation</h2>
+        <img class="lingkaran" src="img/lingkaran.png" alt="Facilitation" height="130px">
+        <div class="bulat">
+            <p>Professional Teacher</p>
+            <p class="sp">Sport Field</p>
+            <p class="cs">Classroom</p>
+        </div>
+    </section>
+    <hr>
+
+    <section class="message-section">
+        <h2 class="ms">Message Us</h2>
+        <div class="form-container">
+            <form class="message-form" name="message-form" onsubmit="return validateForm()">
+                <div class="input-group">
+                    <label>Nama</label>
+                    <input type="text" name="full-name" placeholder="Masukan Nama" required />
+                </div>
+                <div class="input-group">
+                    <label>Tanggal Lahir</label>
+                    <input type="date" name="birth-date" required />
+                </div>
+                <div class="input-group">
+                    <label>Jenis Kelamin</label>
+                    <div class="radio-group">
+                        <input type="radio" id="male" name="gender" value="Laki-laki" required />
+                        <label for="male">Laki-laki</label>
+                        <input type="radio" id="female" name="gender" value="Perempuan" />
+                        <label for="female">Perempuan</label>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Pesan</label>
+                    <textarea name="message" placeholder="Pesan" required></textarea>
+                </div>
+                <input type="submit" value="submit" class="submit-btn" />
+            </form>
+
             <div class="form-output">
-                <p>Nama: <span id="sender-full-name"></span></p>
-                <p>Tanggal Lahir:  <span id="sender-birth-date"></span></p>
-                <p>Jenis Kelamin:  <span id="sender-gender"></span></p>
-                <p>Pesan: <span id="sender-message"></span> </p>
+                <p><strong>Nama:</strong> <span id="sender-full-name"></span></p>
+                <p><strong>Tanggal Lahir:</strong> <span id="sender-birth-date"></span></p>
+                <p><strong>Jenis Kelamin:</strong> <span id="sender-gender"></span></p>
+                <p><strong>Pesan:</strong> <span id="sender-message"></span></p>
             </div>
         </div>
-        <footer>
-            <hr>
-            <p class="penutup">Created By Ihsan Surya Jamil</p>
-        </footer>
-        
-    </body>
+    </section>
+
+    <footer>
+        <hr>
+        <p class="penutup">Created By Ihsan Surya Jamil</p>
+    </footer>
+
+    <script src="js/script.js"></script> </body>
 </html>

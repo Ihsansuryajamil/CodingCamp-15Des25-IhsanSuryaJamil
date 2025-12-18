@@ -11,6 +11,44 @@ header {
     display: flexbox;
     
 }
+/* Penataan Layout Form */
+.form-container {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 90px;
+    gap: 50px;
+}
+
+.message-form {
+    flex: 1;
+}
+
+.input-group {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.input-group input, .input-group textarea {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Penataan Output */
+.form-output {
+    flex: 1;
+    border: 1px solid #000;
+    padding: 20px;
+    min-height: 200px;
+    background-color: white;
+}
+
 @media only screen and (max-width:600px) {
         header {
             display: flex;
@@ -29,16 +67,21 @@ header {
         img {
             height: 100px;
         }
+        .form-container {
+        flex-direction: column;
+        padding: 20px;
+    }
 }
 button a {
     text-decoration: none;
     color: black;
 }
 .logo {
-    padding: auto;
+    padding: 5px;
     padding-top: 2px;
     height: 40px;
     width: 40px;
+    padding-left: 50px;
 }
 .menu {
     display: flex;
